@@ -214,6 +214,51 @@
   #hallList li.done { background: rgba(126, 224, 160, 0.13); border-color: rgba(126,224,160,.35); color: #d8ffe4; }
   #hallList li.done .s-ic { color: #8ee7ad; }
   #hallList li.done .s-check { background: #6fdc9a; border-color: #6fdc9a; color: #123224; }
+  /* Chat with Mum & Dad */
+  #actionBar .hud-btn { position: relative; }
+  #actionBar .hud-btn .badge {
+    position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: linear-gradient(180deg, #ff8a70, #ff5d5d); color: #fff;
+    font-size: 10.5px; font-weight: 850; line-height: 17px; text-align: center;
+    box-shadow: 0 0 0 2px rgba(20, 28, 50, 0.9);
+  }
+  #actionBar .hud-btn .badge[hidden] { display: none; }
+
+  .chat-card { width: min(540px, 100%); text-align: left; padding: 24px 26px 20px; }
+  .chat-card .kicker, .chat-card h2 { text-align: center; }
+  .chat-roles { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .chat-card .chat-role {
+    margin-top: 0; padding: 7px 16px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.01em;
+    border-radius: 999px; background: rgba(255, 243, 220, 0.08); color: rgba(255, 243, 220, 0.72);
+    border: 1px solid rgba(255, 243, 220, 0.2); box-shadow: none;
+  }
+  .chat-card .chat-role:hover { transform: none; box-shadow: none; border-color: rgba(255, 191, 94, 0.55); }
+  .chat-card .chat-role.active#chatRoleAsher { background: linear-gradient(180deg, #ffe0a3, #ffb84d); color: var(--ink); border-color: transparent; }
+  .chat-card .chat-role.active#chatRoleParent { background: linear-gradient(180deg, #a9c8ff, #6c9cf0); color: #0f1a33; border-color: transparent; }
+  .chat-list {
+    margin-top: 14px; display: flex; flex-direction: column; gap: 9px;
+    max-height: min(40vh, 290px); overflow-y: auto; padding: 4px 6px 4px 2px; scrollbar-width: thin;
+  }
+  .chat-empty { padding: 18px 8px; text-align: center; font-size: 13.5px; line-height: 1.5; color: rgba(255, 243, 220, 0.6); }
+  .chat-msg { display: flex; flex-direction: column; max-width: 84%; }
+  .chat-msg.asher { align-self: flex-end; align-items: flex-end; }
+  .chat-msg.parent { align-self: flex-start; align-items: flex-start; }
+  .chat-who { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 243, 220, 0.5); margin: 0 6px 3px; }
+  .chat-text { font-size: 14px; line-height: 1.45; padding: 9px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .chat-msg.asher .chat-text { background: linear-gradient(180deg, #ffe0a3, #ffc978); color: #241a2e; border-bottom-right-radius: 6px; }
+  .chat-msg.parent .chat-text { background: rgba(44, 70, 122, 0.95); border: 1px solid rgba(138, 196, 255, 0.38); color: #e9f2ff; border-bottom-left-radius: 6px; }
+  .chat-compose { display: flex; gap: 9px; align-items: stretch; margin-top: 12px; }
+  .chat-compose textarea {
+    flex: 1; resize: none; font: inherit; font-size: 14.5px; line-height: 1.4; color: var(--cream);
+    background: rgba(10, 16, 34, 0.65); border: 1px solid rgba(255, 243, 220, 0.22); border-radius: 14px;
+    padding: 10px 12px; outline: none; min-height: 46px; max-height: 120px;
+  }
+  .chat-compose textarea:focus { border-color: var(--warm); box-shadow: 0 0 0 3px rgba(255, 191, 94, 0.18); }
+  .chat-compose textarea::placeholder { color: rgba(255, 243, 220, 0.34); }
+  .chat-card #chatSend { margin-top: 0; padding: 0 22px; font-size: 14.5px; border-radius: 14px; flex: none; }
+  .chat-card .card-actions { margin-top: 12px; }
+  .chat-card .card-actions button { padding: 10px 22px; font-size: 13.5px; }
+
   #fade {
     position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0;
     background: radial-gradient(ellipse at center, #3a2a20, #1a1410);
@@ -407,6 +452,7 @@
     <button id="btnLook" class="hud-btn" type="button" title="Look closer (C)" aria-label="Look closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button id="btnAct" class="hud-btn" type="button" title="Do / pick up (E)" aria-label="Do / pick up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l7.5 18 2.3-7.2L21 11.5 4 3z"/></svg></button>
     <button id="btnReset" class="hud-btn" type="button" title="Back to plaza (R)" aria-label="Back to plaza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
+    <button id="btnChat" class="hud-btn" type="button" title="Chat with Mum &amp; Dad" aria-label="Chat with Mum and Dad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-4.6A8.3 8.3 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg><span id="chatBadge" class="badge" hidden></span></button>
   </div>
 </div>
 
@@ -504,6 +550,26 @@
       <button id="mumGoBtn">On my way, Mum!</button>
       <button id="mumCloseBtn" class="ghost">Just saying hi</button>
     </div>
+  </div>
+</div>
+
+<div id="chatOverlay" class="overlay hidden">
+  <div class="card chat-card">
+    <div class="kicker">Mistlewick Mail</div>
+    <h2>Chat with Mum &amp; Dad</h2>
+    <div class="chat-roles" role="tablist" aria-label="Who is writing">
+      <button id="chatRoleAsher" class="chat-role active" type="button">Asher</button>
+      <button id="chatRoleParent" class="chat-role" type="button">Mum &amp; Dad</button>
+    </div>
+    <div id="chatList" class="chat-list" aria-live="polite"></div>
+    <div class="chat-compose">
+      <textarea id="chatInput" rows="2" maxlength="500" placeholder="Write a message to Mum &amp; Dad…" aria-label="Message"></textarea>
+      <button id="chatSend" type="button">Send</button>
+    </div>
+    <div class="card-actions">
+      <button id="chatCloseBtn" class="ghost" type="button">Back to the game</button>
+    </div>
+    <div class="hintline" id="chatHint">Messages are kept on this device for up to 7 days. Grown-ups: tap “Mum &amp; Dad” to reply.</div>
   </div>
 </div>
 
@@ -3109,22 +3175,29 @@ function clearKeys() { for (const k in keys) keys[k] = false; }
 function uiBlocking() {
   return !cardOverlay.classList.contains('hidden') || !cardView.classList.contains('hidden') ||
     !completeOverlay.classList.contains('hidden') || !friendsOverlay.classList.contains('hidden') ||
-    !mumOverlay.classList.contains('hidden') || !endingOverlay.classList.contains('hidden');
+    !mumOverlay.classList.contains('hidden') || !endingOverlay.classList.contains('hidden') ||
+    !chatOverlay.classList.contains('hidden');
 }
 
 function focusGame() {
   try { canvas.focus({ preventScroll: true }); } catch { /* ignore */ }
 }
 function closeOverlays() {
+  const chatWasOpen = !chatOverlay.classList.contains('hidden');
   cardOverlay.classList.add('hidden');
   cardView.classList.add('hidden');
   completeOverlay.classList.add('hidden');
   friendsOverlay.classList.add('hidden');
   mumOverlay.classList.add('hidden');
   endingOverlay.classList.add('hidden');
+  chatOverlay.classList.add('hidden');
   mouseLook = false;
   clearKeys();
   focusGame();
+  if (chatWasOpen) {
+    markChatSeen();
+    updateChatBadge();
+  }
 }
 
 let mouseLook = false;
@@ -4185,6 +4258,189 @@ function loadSession() {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Mistlewick Mail — a little chat between Asher and Mum & Dad         */
+/*  Stored in this browser (localStorage) and kept for the same number  */
+/*  of days as the game session (SESSION_TTL_DAYS of inactivity).       */
+/* ------------------------------------------------------------------ */
+
+const CHAT_KEY = 'asherfiner-chat-v1';
+const CHAT_MAX_MESSAGES = 120;
+const CHAT_MAX_LENGTH = 500;
+
+const chatOverlay = $('chatOverlay');
+const chatListEl = $('chatList');
+const chatInputEl = $('chatInput');
+const chatSendBtn = $('chatSend');
+const chatBadgeEl = $('chatBadge');
+const chatRoleBtns = { asher: $('chatRoleAsher'), parent: $('chatRoleParent') };
+const chatHintEl = $('chatHint');
+
+const chat = { messages: [], seenAsher: 0, seenParent: 0 };
+let chatRole = 'asher'; // who is typing: 'asher' | 'parent'
+
+function chatTtlMs() { return SESSION_TTL_DAYS * 24 * 60 * 60 * 1000; }
+function chatSeenKey(role) { return role === 'asher' ? 'seenAsher' : 'seenParent'; }
+
+function loadChat() {
+  try {
+    const raw = localStorage.getItem(CHAT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (!d || d.v !== 1 || typeof d.savedAt !== 'number' || Date.now() - d.savedAt > chatTtlMs()) {
+      chat.messages = [];
+      chat.seenAsher = 0;
+      chat.seenParent = 0;
+      try { localStorage.removeItem(CHAT_KEY); } catch { /* ignore */ }
+      return;
+    }
+    if (Array.isArray(d.messages)) {
+      chat.messages = d.messages
+        .filter((m) => m && (m.from === 'asher' || m.from === 'parent') && typeof m.text === 'string' && typeof m.at === 'number')
+        .slice(-CHAT_MAX_MESSAGES);
+    }
+    chat.seenAsher = typeof d.seenAsher === 'number' ? d.seenAsher : 0;
+    chat.seenParent = typeof d.seenParent === 'number' ? d.seenParent : 0;
+  } catch { /* storage is optional */ }
+}
+
+function saveChat() {
+  try {
+    localStorage.setItem(CHAT_KEY, JSON.stringify({
+      v: 1, savedAt: Date.now(), messages: chat.messages, seenAsher: chat.seenAsher, seenParent: chat.seenParent,
+    }));
+  } catch { /* ignore */ }
+}
+
+function chatUnread(role) {
+  const other = role === 'asher' ? 'parent' : 'asher';
+  const seen = chat[chatSeenKey(role)];
+  let n = 0;
+  for (const m of chat.messages) if (m.from === other && m.at > seen) n++;
+  return n;
+}
+function markChatSeen() {
+  chat[chatSeenKey(chatRole)] = Date.now();
+  saveChat();
+}
+function updateChatBadge() {
+  if (!chatBadgeEl) return;
+  const n = chatUnread(chatRole);
+  if (n > 0) {
+    chatBadgeEl.hidden = false;
+    chatBadgeEl.textContent = n > 9 ? '9+' : String(n);
+  } else {
+    chatBadgeEl.hidden = true;
+  }
+}
+
+function chatTimeLabel(ts) {
+  const d = new Date(ts);
+  const now = new Date();
+  const hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (d.toDateString() === now.toDateString()) return hhmm;
+  const yest = new Date(now);
+  yest.setDate(now.getDate() - 1);
+  if (d.toDateString() === yest.toDateString()) return `Yesterday ${hhmm}`;
+  const mon = d.toLocaleString('en-GB', { month: 'short' });
+  return `${d.getDate()} ${mon}, ${hhmm}`;
+}
+function escapeChatText(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderChat() {
+  if (!chat.messages.length) {
+    chatListEl.innerHTML = '<div class="chat-empty">No messages yet!<br>Write something for Mum &amp; Dad below — they will find it here when they open this chat bubble.</div>';
+  } else {
+    chatListEl.innerHTML = chat.messages.map((m) => (
+      `<div class="chat-msg ${m.from === 'asher' ? 'asher' : 'parent'}">` +
+      `<div class="chat-who">${m.from === 'asher' ? 'Asher' : 'Mum &amp; Dad'} · ${chatTimeLabel(m.at)}</div>` +
+      `<div class="chat-text">${escapeChatText(m.text)}</div></div>`
+    )).join('');
+    chatListEl.scrollTop = chatListEl.scrollHeight;
+  }
+  chatRoleBtns.asher.classList.toggle('active', chatRole === 'asher');
+  chatRoleBtns.parent.classList.toggle('active', chatRole === 'parent');
+  chatInputEl.placeholder = chatRole === 'asher' ? 'Write a message to Mum & Dad…' : 'Write a reply to Asher…';
+  chatHintEl.textContent = chatRole === 'asher'
+    ? `Messages are kept on this device for up to ${SESSION_TTL_DAYS} days. Grown-ups: tap “Mum & Dad” to reply.`
+    : `You are replying as Mum & Dad — Asher will see it here. Tap “Asher” when he writes again.`;
+  updateChatBadge();
+}
+
+function chatIsOpen() { return !chatOverlay.classList.contains('hidden'); }
+
+function openChat() {
+  clearKeys();
+  pointerDriving = false;
+  loadChat();
+  renderChat();
+  chatOverlay.classList.remove('hidden');
+  markChatSeen();
+  updateChatBadge();
+  setTimeout(() => { try { chatInputEl.focus({ preventScroll: true }); } catch { /* ignore */ } }, 80);
+}
+
+function closeChat() {
+  if (!chatIsOpen()) return;
+  chatOverlay.classList.add('hidden');
+  markChatSeen();
+  updateChatBadge();
+  focusGame();
+}
+
+function setChatRole(role) {
+  chatRole = role === 'parent' ? 'parent' : 'asher';
+  renderChat();
+  markChatSeen();
+  updateChatBadge();
+  try { chatInputEl.focus({ preventScroll: true }); } catch { /* ignore */ }
+}
+
+function sendChatMessage() {
+  const text = chatInputEl.value.replace(/^\s+|\s+$/g, '');
+  if (!text) { chatInputEl.focus(); return; }
+  chat.messages.push({
+    id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    from: chatRole,
+    text: text.slice(0, CHAT_MAX_LENGTH),
+    at: Date.now(),
+  });
+  if (chat.messages.length > CHAT_MAX_MESSAGES) chat.messages = chat.messages.slice(-CHAT_MAX_MESSAGES);
+  chatInputEl.value = '';
+  chat[chatSeenKey(chatRole)] = Date.now();
+  saveChat();
+  renderChat();
+  playPickup();
+  chatInputEl.focus();
+}
+
+$('btnChat').addEventListener('click', () => {
+  if (!state.started || uiBlocking()) return;
+  openChat();
+});
+chatRoleBtns.asher.addEventListener('click', () => setChatRole('asher'));
+chatRoleBtns.parent.addEventListener('click', () => setChatRole('parent'));
+chatSendBtn.addEventListener('click', sendChatMessage);
+chatInputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+});
+$('chatCloseBtn').addEventListener('click', closeChat);
+// keep two open tabs of the game in step (read-only: never write back, so tabs don't ping-pong)
+window.addEventListener('storage', (e) => {
+  if (e.key !== CHAT_KEY) return;
+  loadChat();
+  if (chatIsOpen()) {
+    chat[chatSeenKey(chatRole)] = Date.now();
+    renderChat();
+  }
+  updateChatBadge();
+});
+
+loadChat();
+updateChatBadge();
+
+/* ------------------------------------------------------------------ */
 /*  Start / continue                                                   */
 /* ------------------------------------------------------------------ */
 
@@ -4844,6 +5100,10 @@ window.__asher = {
   mumVisible: () => mumGroup.visible,
   mumMode: () => mumMode,
   mumIsOut,
+  chat: () => JSON.parse(JSON.stringify(chat)),
+  CHAT_KEY,
+  openChat,
+  closeChat,
   mumCanTalk,
   mumSettleOutside,
   mumPos: () => ({ x: +mumGroup.position.x.toFixed(2), y: +mumGroup.position.y.toFixed(2), z: +mumGroup.position.z.toFixed(2) }),

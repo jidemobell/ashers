@@ -20,7 +20,7 @@ python3 -m http.server 8123
 | **Mouse / touch** | hold on the world and Comet rides toward the cursor (also when the cursor is on Mum or something up the hill — the bike rides uphill to it); release to coast. Inside the Corner Store / Community Hall, hold on the floor (or on the item / seat you want) and Asher walks toward the cursor |
 | **Click the prompt pill** (or the yellow **Do** button) | pick up supplies, set them out, use the Card Desk, talk to friends / Mum, give Mum the treats, walk into the Corner Store, pick up treats inside, walk into the Community Hall and sit down next to Mum |
 | **Click things in the 3D world** | click friends to say hi, click a supply to pick it up, click the crate to deliver, click the Card Desk to write/view the card (works from a few steps away, otherwise a nudge tells you to ride closer) |
-| On-screen buttons (bottom-right) | four compact icon-only buttons: **Bell**, **Look** (toggle look-closer), **Do**, **Reset** (the Look button and the Cognition pill hide while inside the Corner Store) |
+| On-screen buttons (bottom-right) | five compact icon-only buttons: **Bell**, **Look** (toggle look-closer), **Do**, **Reset**, **Chat** (message Mum & Dad — see below); the Look button and the Cognition pill hide while inside the Corner Store |
 | `Space` | ring the bell |
 | `E` | pick up supplies / set them out / talk to the Card Desk |
 | `C` or `F` (hold), or click **Look** / the Cognition pill | **Cognition — look closer**: beams, rings and name tags appear on nearby clues; the bike slows and the camera focuses |
@@ -81,6 +81,17 @@ The whole ride is saved in the browser (`localStorage` key `asherfiner-session-v
 - **Welcome back screen**: when a saved ride exists the title button becomes **Continue your ride**, shows a progress line (e.g. `Saved ride: 2/4 supplies · hill tip`), and offers **Start fresh** to wipe it.
 - **Expiry**: a saved ride untouched for more than `SESSION_TTL_DAYS` days expires and the game starts fresh. The window is refreshed on every autosave, so it counts days of inactivity.
 - If the page is closed during a Delivery Dash, continuing restores the countdown with the time that was left.
+
+## Chat with Mum & Dad (Mistlewick Mail)
+
+A little chat so Asher can send a message to Mum & Dad from inside the game — and they can answer him:
+
+- **Where:** the speech-bubble button at the end of the round buttons at the bottom-right (after Bell · Look · Do · Reset). It is there everywhere in the game (town, Corner Store, Community Hall).
+- **Asher writes:** click the bubble, type in the box and press **Enter** or the **Send** button (up to 500 characters; Shift+Enter adds a new line). His messages appear as gold bubbles on the right, stamped with the time.
+- **Mum & Dad reply:** open the same page on the same computer, click the chat bubble, tap the **Mum & Dad** tab at the top of the chat, type the answer and press **Send** — it appears as a blue bubble on the left. Tap **Asher** to go back to his side (the hint line under the box always says who you are writing as).
+- **Unread badge:** when there is a reply Asher hasn't read yet, the chat button shows a red number badge (e.g. `1`). Opening the chat clears it.
+- **Saved for a few days:** the whole conversation is kept in this browser's `localStorage` (key `asherfiner-chat-v1`) and lives for `SESSION_TTL_DAYS` (7) days of inactivity — the same rule as the game session. Opening the chat or sending a message refreshes it. The last 120 messages are kept. "Start fresh" on the title screen only clears the game progress, not the chat.
+- **On this device only:** the chat is stored in this browser profile — there is no server, so Asher and the grown-up use the same computer/browser to write and reply. Message text is shown as plain text (HTML is escaped), and typing in the chat never moves the bike or triggers game keys — the game simply pauses while the chat window is open (`Esc` or "Back to the game" closes it).
 
 ## HUD
 
